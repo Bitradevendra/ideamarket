@@ -1,20 +1,48 @@
 # ideamarket
 
-`ideamarket` is an Android WebView app that packages a built web frontend inside the native Android shell.
+`ideamarket` is an Android WebView application that packages a built web frontend inside a native Android shell.
 
-## Install
+## Overview
 
-Open the project in Android Studio and sync Gradle, or use:
+The app loads prebuilt web assets from the Android `assets/` folder and keeps the experience inside the WebView.
+
+## Project Structure
+
+```text
+ideamarket/
+|-- app/
+|   `-- src/main/
+|       |-- assets/
+|       |-- java/
+|       `-- res/
+|-- gradle/
+|-- build.gradle.kts
+`-- README.md
+```
+
+## Requirements
+
+- Android Studio
+- Android SDK
+
+## Installation
+
+Open the project in Android Studio and let Gradle sync, or build from the command line:
 
 ```bash
 gradlew.bat assembleDebug
 ```
 
-## Use
+## Running The Project
 
-Install and run on an Android device or emulator.
+Install and run the debug build on a device or emulator:
+
+```bash
+gradlew.bat installDebug
+```
 
 ## How It Works
 
-- `MainActivity.java` loads the bundled frontend from `app/src/main/assets/`
-- the web assets are shipped as compiled HTML, CSS, and JS files
+- `MainActivity.java` configures the WebView and loads the bundled frontend.
+- `app/src/main/assets/` contains the compiled HTML, CSS, and JavaScript files.
+- The Android resources and Gradle configuration provide the native wrapper project.
